@@ -134,7 +134,7 @@ Unity CSV Loader는 폴더 안 파일을 이름순으로 읽어서, 파일 이�
 | 디딘 발 미끄러짐 (m/s) | - | - | 0.81 | 0.05 |
 | 턴 한 프레임 회전 (°) | - | - | 161 | 15 |
 
-교수님 코드(p1_2)로는 발 높이만 고쳐지고 나머지는 그대로여서 단계를 더 만들었습니다.
+제공 코드(p1_2)로는 발 높이만 고쳐지고 나머지는 그대로여서 단계를 더 만들었습니다.
 
 ![턴](docs/09_turn.jpg)
 
@@ -232,7 +232,6 @@ PPT에는 세 단계로 줄여 넣었지만, 실제로는 아래처럼 하나씩
 | 분석 영상 | [Laura Issela, How To Walk The Runway Like A Model (YouTube)](https://www.youtube.com/watch?v=bSCY9E4ezmE) | `final_project/data/raw_videos/t1_pants_walk_turn.mp4` |
 | 무대 | [Fashion Show Runway (RenderHub, 무료)](https://www.renderhub.com/renderhub/fashion-show-runway) | `Assets/FashionRunway/` |
 | 음악, 효과음, 전광판 영상 | [Mixkit](https://mixkit.co/) (Mixkit License) | `Assets/Sounds/`, `Assets/Video/` |
-| 아바타 | CLO 기본 아바타 (Mia) | - |
-| 드레스 | CLO로 직접 제작 | - |
+| 아바타 + 드레스 | CLO 기본 아바타 FV2 (Mia) + CLO-SET 드레스 에셋. CLO에서 FBX로 내보내 사용 | `Assets/Character/Mia/Mia.fbx` |
 
-원본 영상과 무대·음악 파일은 다시 배포할 수 없어서 저장소에 넣지 않았습니다. 위 링크에서 받아 표의 위치에 넣으면 됩니다. Unity 프로젝트 전체는 용량 때문에 직접 만든 스크립트만 올렸습니다. 교수님 원본 코드는 zip으로 따로 올렸습니다.
+원본 영상, 무대, 음악, 아바타·드레스 파일은 다시 배포할 수 없어서 저장소에 넣지 않았습니다. 위 링크에서 받아 표의 위치에 넣으면 됩니다. Unity 프로젝트 전체는 용량 때문에 직접 만든 스크립트만 올렸습니다. 원본 코드는 zip으로 따로 올렸습니다.
