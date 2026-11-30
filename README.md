@@ -5,8 +5,13 @@
 런웨이 워킹 튜토리얼 영상(t1_pants_walk_turn, 47.1초, 1,130프레임, 23.98fps)에서 MediaPipe로 3D 관절을 뽑고, 생긴 문제들을 후처리로 고쳐 봤습니다.
 PPT에는 핵심만 넣었고, 여기에는 PPT에서 다루지 못한 처리 순서, 설정값, 지표 계산 방법, 시행착오, Unity 사용법까지 정리했습니다.
 
-결과 영상 (Unity, CSV 2번 = 최종): [옷 입은 버전](videos/final_2_dress.mp4) / [옷 안 입은 버전](videos/final_2_no_dress.mp4)
-(용량 때문에 해상도를 줄였습니다. 옷 입은 버전은 24초 턴을 고치기 전에 녹화한 것입니다.)
+## ▶ 결과 영상 (Unity, CSV 2번 = 최종)
+
+### 🎬 [옷 입은 버전 보기 (Google Drive)](https://drive.google.com/file/d/19GCVm-OewR-Y2fK6hHXa2RUxb8dDtNdI/view?usp=sharing)
+
+### 🎬 [옷 안 입은 버전 보기 (Google Drive)](https://drive.google.com/file/d/1I6vDqvbQD9rxrkYf3P9meE98phUulvA-/view?usp=sharing)
+
+영상은 용량 때문에 Google Drive에 올렸습니다. 옷 입은 버전은 24초 턴을 고치기 전에 녹화한 것입니다.
 
 ---
 
@@ -227,4 +232,4 @@ PPT에는 세 단계로 줄여 넣었지만, 실제로는 아래처럼 하나씩
 - 무대: Fashion Show Runway (RenderHub, Extended Use License)
 - 음악, 효과음, 전광판 영상: Mixkit (Mixkit License)
 
-원본 영상과 무대·음악 파일은 라이선스 때문에 올리지 않았습니다. Unity 프로젝트 전체는 용량 때문에 직접 만든 스크립트만 올렸습니다. 원본 코드는 zip으로 따로 올렸습니다.
+원본 영상과 무대·음악 파일은 라이선스 때문에 올리지 않았습니다. Unity 프로젝트 전체는 용량 때문에 직접 만든 스크립트만 올렸습니다. 교수님 원본 코드는 zip으로 따로 올렸습니다.
