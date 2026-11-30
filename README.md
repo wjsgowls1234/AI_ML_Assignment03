@@ -1,24 +1,73 @@
-# Assignment 03 - 3D Motion Data Post-Processing
+<div align="center">
 
-인공지능과 머신러닝 / 전혜진
+# 🚶‍♀️ Runway Walk 3D Motion Post-Processing
 
-런웨이 워킹 튜토리얼 영상(t1_pants_walk_turn, 47.1초, 1,130프레임, 23.98fps)에서 MediaPipe로 3D 관절 좌표를 추출하고, 추출 과정에서 발생한 오류를 후처리로 보정함.
-발표 자료(PPT)에는 핵심 내용만 수록했으며, 본 문서에는 PPT에서 다루지 못한 처리 순서, 설정값, 평가 지표 산출 방법, 시행착오, Unity 사용법을 정리함.
+**인공지능과 머신러닝 · Assignment 03** &nbsp;|&nbsp; 전혜진
 
-## ▶ 결과 영상 (Unity, CSV 0~3)
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10.21-0097A7?logo=google&logoColor=white)
+![Unity](https://img.shields.io/badge/Unity-2022.3-000000?logo=unity&logoColor=white)
+![CLO](https://img.shields.io/badge/CLO-Cloth-E4405F)
 
-| CSV | 단계 | 옷 안 입은 버전 | 옷 입은 버전 |
-|---|---|---|---|
-| 0 | 추출 원본 (p1_1) | - | [🎬 보기](https://drive.google.com/file/d/1VJfuoHvvcoOdXjpM9ZRa9ylUNcuwxS6H/view?usp=sharing) |
-| 1 | 루트 모션 추가 (p1_3) | - | [🎬 보기](https://drive.google.com/file/d/14K8CyIFpdZfNmdATsTgOHdS79wL5r-LH/view?usp=sharing) |
-| **2** | **최종 후처리 (p1_4)** | [**🎬 보기**](https://drive.google.com/file/d/19GCVm-OewR-Y2fK6hHXa2RUxb8dDtNdI/view?usp=sharing) | [**🎬 보기**](https://drive.google.com/file/d/1I6vDqvbQD9rxrkYf3P9meE98phUulvA-/view?usp=sharing) |
-| 3 | lite 비교용 (p1_4 `--lite`) | [🎬 보기](https://drive.google.com/file/d/1JZWiGY_r-1MMSGc5dolMqGF1TLWykGuY/view?usp=sharing) | [🎬 보기](https://drive.google.com/file/d/1Z8ZUU1YlURl2brgxI1QJe1hlHCKGgbEI/view?usp=sharing) |
+<table>
+<tr>
+<th width="34%">📹 원본 분석 영상</th>
+<th colspan="2">✅ 최종 결과 (CSV 2번) · 24초 턴 구간</th>
+</tr>
+<tr>
+<td align="center"><a href="https://www.youtube.com/watch?v=bSCY9E4ezmE&t=25s"><img src="https://img.youtube.com/vi/bSCY9E4ezmE/hqdefault.jpg" width="100%"></a><br><sub>Laura Issela, How To Walk The Runway Like A Model<br>사용 구간 0:25 ~ 1:13 (클릭 시 YouTube 재생)</sub></td>
+<td align="center"><img src="docs/demo_dress.gif" width="100%"><br><sub>👗 옷 입음</sub></td>
+<td align="center"><img src="docs/demo_body.gif" width="100%"><br><sub>👤 옷 없음</sub></td>
+</tr>
+</table>
 
-CSV 2번이 최종 결과임. 2·3번은 4분할 시점(정면·후면·측면·대각선), 0·1번은 단일 시점으로 녹화함. 영상은 용량 문제로 Google Drive에 업로드함.
+<sub>결과 GIF: 정면 / 후면 / 측면 / 대각선 4분할</sub>
+
+</div>
 
 ---
 
-## 1. 영상 선정
+## 📌 개요
+
+런웨이 워킹 튜토리얼 영상(`t1_pants_walk_turn`, 47.1초, 1,130프레임, 23.98fps)에서 **MediaPipe로 3D 관절 좌표를 추출**하고, 추출 과정에서 발생한 오류를 **후처리로 보정**함.
+
+> [!NOTE]
+> 발표 자료(PPT)에는 핵심 내용만 수록했으며, 본 문서에는 PPT에서 다루지 못한 **처리 순서, 설정값, 평가 지표 산출 방법, 시행착오, Unity 사용법**을 정리함.
+
+### ✨ 주요 결과
+
+| | 보정 전 | 최종 |
+|:--|:--:|:--:|
+| 🦶 발이 지면 아래에 위치 | 84 cm | **0** |
+| 🦵 무릎 과신전 | 137 | **0** |
+| ✋ 손-몸통 관통 | 245 프레임 | **0** |
+| 🛼 지지발 미끄러짐 | 0.81 m/s | **0.05 m/s** |
+| 🔄 턴 구간 프레임당 최대 회전 | 161° | **15°** |
+
+## 🎬 결과 영상 (전체 길이)
+
+| CSV | 단계 | 👤 옷 없음 | 👗 옷 입음 |
+|:--:|:--|:--:|:--:|
+| 0 | 추출 원본 (p1_1) | - | [▶ 보기](https://drive.google.com/file/d/1VJfuoHvvcoOdXjpM9ZRa9ylUNcuwxS6H/view?usp=sharing) |
+| 1 | 루트 모션 추가 (p1_3) | - | [▶ 보기](https://drive.google.com/file/d/14K8CyIFpdZfNmdATsTgOHdS79wL5r-LH/view?usp=sharing) |
+| ⭐ **2** | **최종 후처리 (p1_4)** | [**▶ 보기**](https://drive.google.com/file/d/19GCVm-OewR-Y2fK6hHXa2RUxb8dDtNdI/view?usp=sharing) | [**▶ 보기**](https://drive.google.com/file/d/1I6vDqvbQD9rxrkYf3P9meE98phUulvA-/view?usp=sharing) |
+| 3 | lite 비교용 (p1_4 `--lite`) | [▶ 보기](https://drive.google.com/file/d/1JZWiGY_r-1MMSGc5dolMqGF1TLWykGuY/view?usp=sharing) | [▶ 보기](https://drive.google.com/file/d/1Z8ZUU1YlURl2brgxI1QJe1hlHCKGgbEI/view?usp=sharing) |
+
+<sub>2·3번은 4분할 시점, 0·1번은 단일 시점으로 녹화함. 영상은 용량 문제로 Google Drive에 업로드함.</sub>
+
+### 📑 목차
+
+| | | |
+|:--|:--|:--|
+| 🎞️ [1. 영상 선정](#s1) | 🔍 [2. 문제 분석](#s2) | ⚙️ [3. 처리 순서](#s3) |
+| 🛠️ [4. p1_4 처리 단계](#s4) | 📊 [5. 결과](#s5) | 🧪 [6. 시행착오](#s6) |
+| 🎮 [7. Unity](#s7) | ⚠️ [8. 한계](#s8) | 📚 [출처](#src) |
+
+---
+
+<a id="s1"></a>
+
+## 🎞️ 1. 영상 선정
 
 기말 프로젝트에서 런웨이 동작을 걷기·턴·포즈로 분류할 예정이므로, 세 동작이 한 영상에 모두 포함되고 하체가 가려지지 않으며 카메라가 고정된 영상을 선정함.
 
@@ -28,11 +77,13 @@ CSV 2번이 최종 결과임. 2·3번은 4분할 시점(정면·후면·측면·
 |---|---|---|
 | 발 visibility (0~1) | 0.86 | 0.20 |
 
-- 실제 패션쇼 영상(Elie Saab 2편)을 컷 단위로 검토한 결과, 런웨이 끝에서의 턴·정지 장면이 화면에 포함되지 않아 제외함.
-- t4(롱 가운)는 발이 의상에 가려져 visibility가 0.20에 불과함. 발 좌표 대부분이 추정값이므로 발 기준 보정(지면 정렬, 지지발 고정)을 적용할 수 없어 제외함.
-- t4는 배경에 다른 모델이 있어, 일부 구간에서 MediaPipe가 해당 인물을 추적하는 문제도 확인됨.
+- **실제 패션쇼 영상 (Elie Saab 2편)**: 컷 단위로 검토한 결과, 런웨이 끝에서의 턴·정지 장면이 화면에 포함되지 않아 제외함.
+- **t4 (롱 가운)**: 발이 의상에 가려져 visibility가 0.20에 불과함. 발 좌표 대부분이 추정값이므로 발 기준 보정(지면 정렬, 지지발 고정)을 적용할 수 없어 제외함.
+- **t4 추가 문제**: 배경에 다른 모델이 있어, 일부 구간에서 MediaPipe가 해당 인물을 추적하는 문제도 확인됨.
 
-## 2. 문제 분석
+<a id="s2"></a>
+
+## 🔍 2. 문제 분석
 
 단안 카메라로는 깊이(카메라와의 거리)를 정확히 추정할 수 없어 다음 오류가 발생함.
 
@@ -46,13 +97,21 @@ CSV 2번이 최종 결과임. 2·3번은 4분할 시점(정면·후면·측면·
 | (d) 지지발 미끄러짐 (루트 모션 적용 후) | 0.81 m/s |
 | (e) 턴 구간에서 몸 방향이 한 프레임 만에 반전 (24초, 575→576 프레임) | 골반 −161°, 어깨 +151° |
 
-(e)는 골반과 어깨가 서로 반대 방향으로 반전되어, Unity에서 상체와 하체가 반대로 회전하는 현상으로 나타남. 같은 프레임에서 화면 2D 좌표상의 좌우 골반 순서도 바뀌어 있어, 모델의 방향 전환을 MediaPipe가 뒤늦게 인식하여 한 프레임에 반영한 것으로 판단함.
+> [!TIP]
+> **(e) 턴 반전의 원인**
+> - 골반과 어깨가 서로 반대 방향으로 반전되어, Unity에서 상체와 하체가 반대로 회전함
+> - 같은 프레임에서 화면 2D 좌표의 좌우 골반 순서도 바뀌어 있음
+> - 모델의 방향 전환을 MediaPipe가 뒤늦게 인식하여 한 프레임에 반영한 것으로 판단함
 
-## 3. 처리 순서 및 결과 파일
+<a id="s3"></a>
+
+## ⚙️ 3. 처리 순서 및 결과 파일
 
 ![처리 순서](docs/05_pipeline.jpg)
 
-실행 환경: `environment.yml` (Python 3.10, mediapipe 0.10.21, opencv, viser). `AI_ML_Python_Final/final_project` 경로에서 실행함.
+**실행 환경**
+- `environment.yml` (Python 3.10, mediapipe 0.10.21, opencv, viser)
+- `AI_ML_Python_Final/final_project` 경로에서 실행함
 
 ```bash
 python scripts/p1_1_create_raw_keypoints.py
@@ -71,7 +130,7 @@ python scripts/p1_4_body_fix.py --noleg    # 다리 보정을 제외한 비교�
 | p1_4 | 직접 작성 | 신체 보정, 보행 재구성, 평가 그래프, Unity CSV 출력 | `processed/*_fixed.npy`, `*_fixed.png`, CSV 0~3 |
 | p2~p4 | 제공 | 기말 프로젝트용 템플릿 (수정 없음) | - |
 
-Unity CSV (`data/processed`)
+#### 📁 Unity CSV (`data/processed`)
 
 | 번호 | 파일 | 내용 |
 |---|---|---|
@@ -80,16 +139,18 @@ Unity CSV (`data/processed`)
 | 2 | `*_2_fixed.csv` | 최종 후처리 결과 |
 | 3 | `*_3_lite.csv` | 원본 동작을 최대한 유지하고 미끄러짐·발목·튀는 프레임만 보정한 비교용 |
 
-Unity CSV Loader가 폴더 내 파일을 이름순으로 읽으므로, 파일명 앞에 번호를 붙여 인덱스를 고정함.
+<sub>Unity CSV Loader가 폴더 내 파일을 이름순으로 읽으므로, 파일명 앞에 번호를 붙여 인덱스를 고정함.</sub>
 
-### p1_3 루트 모션 산출 방법
+#### 📍 p1_3 루트 모션 산출 방법
 
 - MediaPipe world 좌표는 골반 중심 기준이므로, 실제로 이동하더라도 제자리에 있는 것처럼 출력됨.
 - 카메라 화각을 50°로 가정하고, 화면상 몸통 길이(어깨~골반)와 실제 몸통 길이의 비율로 카메라와의 거리(전후 위치)를 산출함. 거리가 멀수록 화면에서 작게 보이는 원리를 이용함.
 - 골반의 화면 x 좌표와 산출한 거리로 좌우 위치를 계산함.
 - 몸통 크기가 순간적으로 튀면 위치도 함께 튀므로, 이동 속도에 상한을 둠.
 
-## 4. p1_4 처리 단계
+<a id="s4"></a>
+
+## 🛠️ 4. p1_4 처리 단계
 
 ![원리](docs/07_principles.jpg)
 
@@ -111,7 +172,8 @@ Unity CSV Loader가 폴더 내 파일을 이름순으로 읽으므로, 파일명
 | 14 | 튀는 프레임 보간 | 팔·손이 한 프레임에 크게 튀는 구간(원본 24초)은 전후 프레임으로 보간 |
 | 15 | 저장 | Unity CSV 0~3, 평가 그래프 `*_fixed.png` 출력 |
 
-### 주요 설정값 (p1_4 상단 상수)
+<details>
+<summary><b>🔧 주요 설정값 (p1_4 상단 상수) 펼치기</b></summary>
 
 | 이름 | 값 | 의미 |
 |---|---|---|
@@ -126,7 +188,11 @@ Unity CSV Loader가 폴더 내 파일을 이름순으로 읽으므로, 파일명
 | `MAX_HEAD_FWD` | 10° | 고개 숙임 최대 각도 |
 | `LEG_POSE_KEEP` | 0.7 | 포즈 구간에서 보정 전 다리 자세를 유지하는 비율 |
 
-## 5. 결과
+</details>
+
+<a id="s5"></a>
+
+## 📊 5. 결과
 
 | 문제 | p1_1 추출 | p1_2 제공 | p1_3 이동 | 최종 (2번) |
 |---|---|---|---|---|
@@ -137,13 +203,15 @@ Unity CSV Loader가 폴더 내 파일을 이름순으로 읽으므로, 파일명
 | 지지발 미끄러짐 (m/s) | - | - | 0.81 | 0.05 |
 | 턴 구간 프레임당 최대 회전 (°) | - | - | 161 | 15 |
 
-제공 코드(p1_2)는 발 높이만 보정하고 나머지 오류는 그대로 남아 있어, 추가 처리 단계를 구성함.
+> [!IMPORTANT]
+> 제공 코드(p1_2)는 발 높이만 보정하고 나머지 오류는 그대로 남아 있어, 추가 처리 단계를 구성함.
 
 ![턴](docs/09_turn.jpg)
 
 ![팔다리](docs/18_arm_leg.jpg)
 
-### 평가 지표 산출 방법
+<details>
+<summary><b>📐 평가 지표 산출 방법 펼치기</b></summary>
 
 | 지표 | 산출 방법 |
 |---|---|
@@ -156,7 +224,9 @@ Unity CSV Loader가 폴더 내 파일을 이름순으로 읽으므로, 파일명
 | 팔-다리 반대 위상 | 좌우 손의 전후 차이와 좌우 발의 전후 간격 사이의 상관계수 (−1이면 완전한 반대 위상) |
 | 발 visibility | MediaPipe가 판단한 각 발 관절의 가시도(0~1) 평균 |
 
-### 2번 vs 3번 비교
+</details>
+
+### ⚖️ 2번 vs 3번 비교
 
 | 비교 항목 (보행 구간) | 보정 전 | 2번 (최종) | 3번 (lite) |
 |---|---|---|---|
@@ -165,11 +235,15 @@ Unity CSV Loader가 폴더 내 파일을 이름순으로 읽으므로, 파일명
 | 발이 중심선을 넘는 비율 | 32% | 29% | 16% |
 | 상하 흔들림 (cm) | 0.9 | 1.2 | 1.7 |
 
-## 6. 시행착오
+<a id="s6"></a>
+
+## 🧪 6. 시행착오
 
 PPT에는 세 단계로 요약했으며, 실제로는 아래와 같이 설정을 하나씩 변경하며 결정함.
 
-| 시도 | 결과 | 조치 |
+<sub>❌ 시도 → 😵 결과 → ✅ 조치</sub>
+
+| ❌ 시도 | 😵 결과 | ✅ 조치 |
 |---|---|---|
 | 골반 회전 8°를 인위적으로 추가 | 어깨는 원본 그대로여서 하체만 따로 비틀려 보임 | 0으로 설정 (원본 골반 회전 유지) |
 | 팔 흔들림 14° → 6°를 인위적으로 추가 | 원본 팔 떨림과 겹쳐 산만하거나, 진자처럼 기계적으로 보임 | 원본 흔들림 크기를 유지하고 위상만 다리와 반대로 조정 |
@@ -182,44 +256,43 @@ PPT에는 세 단계로 요약했으며, 실제로는 아래와 같이 설정을
 | Unity에서 허벅지 부위 의상 피팅 | 의상이 과하게 부풀거나 고정되지 않음 | 기능 삭제 |
 | Unity 이벤트 CSV (조명·음향 타이밍) | CSV Loader가 인덱스 0으로 읽어 오류 발생 | 기능 삭제 |
 
-## 7. Unity
+<a id="s7"></a>
+
+## 🎮 7. Unity
 
 ![Unity](docs/13_unity.jpg)
 
 정면 시점만으로는 깊이 방향 오류를 확인하기 어려워 4방향 카메라를 구성함. 또한 동작에 따른 의상의 움직임을 확인하기 위해 CLO에서 가져온 드레스에 Unity Cloth 시뮬레이션을 적용함.
 
-### 실행 방법
+### ▶️ 실행 방법
 
 1. Unity 2022.3으로 `AI_ML_Unity_Final/UnityProject` 열기 → BlazePose 씬
 2. Play → World 선택 → CSV Loader에서 `final_project/data/processed` 폴더 지정
 3. 인덱스 2(최종) 또는 3(lite) 선택 → reset & play
 
-### 카메라 전환 (MultiViewCameras)
+### 🎥 카메라 전환 (MultiViewCameras)
 
 재생 중 숫자 키 또는 Inspector의 View 항목으로 전환함. 신규 Input System과 기존 Input Manager를 모두 지원함.
 
-| 키 | 시점 |
-|---|---|
-| 0 | 기본 카메라 |
-| 1 | 정면 |
-| 2 | 후면 |
-| 3 | 측면 |
-| 4 | 대각선 |
-| 5 | 4분할 (정면·후면·측면·대각선 동시 표시) |
+| `0` | `1` | `2` | `3` | `4` | `5` |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| 기본 | 정면 | 후면 | 측면 | 대각선 | 4분할 |
 
-### 직접 작성한 스크립트 (`Assets/Scripts`)
+### 📜 직접 작성한 스크립트 (`Assets/Scripts`)
 
 | 스크립트 | 기능 |
 |---|---|
-| MultiViewCameras | 아바타를 추적하는 4방향 카메라, 키보드 시점 전환 |
-| HandBodyFix | 캐릭터 몸 메시로 몸통 타원을 구성하고, 손이 몸 내부로 들어가면 손목을 굽히고 팔을 IK로 밀어냄 (Python 단계에서 보정한 손 관통이 실제 캐릭터 메시에서도 발생하지 않도록 함) |
-| ClothAutoSetup | 의상 메시 스키닝(메뉴 0), 고정 영역(메뉴 1), 다리 캡슐 콜라이더(메뉴 2) 자동 설정. 팔 콜라이더는 의상을 밀어내므로 기본 비활성화 |
-| ClothSettle | 재생 시작 및 되감기 시 의상이 튕겨 나가지 않도록 첫 1초 동안 시뮬레이션을 점진적으로 적용 |
-| StageLightsSetup | 정면·양측면·후면 조명 배치 (우클릭 메뉴 "조명 배치") |
-| RunwayStage | 런웨이 무대 배치 |
-| RunwaySound | 재생 중 배경 음악·관중 소리, 플래시 조명에 맞춘 셔터 소리 재생 |
+| `MultiViewCameras` | 아바타를 추적하는 4방향 카메라, 키보드 시점 전환 |
+| `HandBodyFix` | 캐릭터 몸 메시로 몸통 타원을 구성하고, 손이 몸 내부로 들어가면 손목을 굽히고 팔을 IK로 밀어냄 (Python 단계에서 보정한 손 관통이 실제 캐릭터 메시에서도 발생하지 않도록 함) |
+| `ClothAutoSetup` | 의상 메시 스키닝(메뉴 0), 고정 영역(메뉴 1), 다리 캡슐 콜라이더(메뉴 2) 자동 설정. 팔 콜라이더는 의상을 밀어내므로 기본 비활성화 |
+| `ClothSettle` | 재생 시작 및 되감기 시 의상이 튕겨 나가지 않도록 첫 1초 동안 시뮬레이션을 점진적으로 적용 |
+| `StageLightsSetup` | 정면·양측면·후면 조명 배치 (우클릭 메뉴 "조명 배치") |
+| `RunwayStage` | 런웨이 무대 배치 |
+| `RunwaySound` | 재생 중 배경 음악·관중 소리, 플래시 조명에 맞춘 셔터 소리 재생 |
 
-## 8. 알려진 문제 및 한계
+<a id="s8"></a>
+
+## ⚠️ 8. 알려진 문제 및 한계
 
 - 다리 동작 일부는 측정값이 아닌 재구성한 값임. 기말 프로젝트 학습 시 보행 재구성 이전 데이터와 함께 비교할 예정임.
 - 설정값을 t1 영상 하나에 맞춰 결정하여, 다른 영상에는 재조정이 필요할 수 있음.
@@ -228,7 +301,9 @@ PPT에는 세 단계로 요약했으며, 실제로는 아래와 같이 설정을
 - 40초, 46초 부근의 턴에서는 여전히 신체가 약간 미끄러지며 회전함 (보정 시도는 시행착오 참고).
 - 발이 의상에 가려지는 영상에는 발 기준 보정을 적용할 수 없음.
 
-## 출처
+<a id="src"></a>
+
+## 📚 출처
 
 | 자료 | 출처 | 배치 경로 |
 |---|---|---|
@@ -237,4 +312,5 @@ PPT에는 세 단계로 요약했으며, 실제로는 아래와 같이 설정을
 | 음악, 효과음, 전광판 영상 | [Mixkit](https://mixkit.co/) (Mixkit License) | `Assets/Sounds/`, `Assets/Video/` |
 | 아바타 + 드레스 | CLO 기본 아바타 FV2 (Mia) + CLO-SET 드레스 에셋. CLO에서 FBX로 내보내 사용 | `Assets/Character/Mia/Mia.fbx` |
 
-원본 영상, 무대, 음악, 아바타·드레스 파일은 재배포가 불가하여 저장소에 포함하지 않음. 위 출처에서 내려받아 표의 경로에 배치하면 실행 가능함. Unity 프로젝트는 용량 문제로 직접 작성한 스크립트만 업로드함. 원본 코드는 zip 파일로 별도 제출함.
+> [!WARNING]
+> 원본 영상, 무대, 음악, 아바타·드레스 파일은 재배포가 불가하여 저장소에 포함하지 않음. 위 출처에서 내려받아 표의 경로에 배치하면 실행 가능함. Unity 프로젝트는 용량 문제로 직접 작성한 스크립트만 업로드함. 원본 코드는 zip 파일로 별도 제출함.
