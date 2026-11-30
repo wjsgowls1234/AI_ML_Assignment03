@@ -11,17 +11,20 @@
 
 <table>
 <tr>
-<th width="34%">📹 원본 분석 영상</th>
-<th colspan="2">✅ 최종 결과 (CSV 2번) · 24초 턴 구간</th>
+<th width="32%">📹 원본 분석 영상</th>
+<th width="34%">❌ 보정 전 (추출 원본, CSV 0)</th>
+<th width="34%">✅ 보정 후 (후처리, CSV 2)</th>
 </tr>
 <tr>
-<td align="center"><a href="https://www.youtube.com/watch?v=bSCY9E4ezmE&t=25s"><img src="https://img.youtube.com/vi/bSCY9E4ezmE/hqdefault.jpg" width="100%"></a><br><sub>Laura Issela, How To Walk The Runway Like A Model<br>사용 구간 0:25 ~ 1:13 (클릭 시 YouTube 재생)</sub></td>
-<td align="center"><img src="docs/demo_dress.gif" width="100%"><br><sub>👗 옷 입음</sub></td>
-<td align="center"><img src="docs/demo_body.gif" width="100%"><br><sub>👤 옷 없음</sub></td>
+<td align="center"><a href="https://www.youtube.com/watch?v=bSCY9E4ezmE&t=25s"><img src="https://img.youtube.com/vi/bSCY9E4ezmE/hqdefault.jpg" width="100%"></a></td>
+<td align="center"><img src="docs/demo_raw.gif" width="100%"></td>
+<td align="center"><img src="docs/demo_fixed.gif" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><sub>Laura Issela, How To Walk The Runway Like A Model<br>사용 구간 0:25 ~ 1:13 (클릭 시 YouTube 재생)</sub></td>
+<td align="center" colspan="2"><sub>👗 Unity 런웨이 무대 · CLO 드레스 · 카메라 시점 전환</sub></td>
 </tr>
 </table>
-
-<sub>결과 GIF: 정면 / 후면 / 측면 / 대각선 4분할</sub>
 
 </div>
 
