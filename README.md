@@ -227,9 +227,12 @@ PPT에는 세 단계로 줄여 넣었지만, 실제로는 아래처럼 하나씩
 
 ## 출처
 
-- 영상: Laura Issela, How To Walk The Runway Like A Model (YouTube bSCY9E4ezmE)
-- 아바타: CLO 기본 아바타 (Mia), 드레스: CLO로 직접 제작
-- 무대: Fashion Show Runway (RenderHub, Extended Use License)
-- 음악, 효과음, 전광판 영상: Mixkit (Mixkit License)
+| 자료 | 출처 (받는 곳) | 넣는 위치 |
+|---|---|---|
+| 분석 영상 | [Laura Issela, How To Walk The Runway Like A Model (YouTube)](https://www.youtube.com/watch?v=bSCY9E4ezmE) | `final_project/data/raw_videos/t1_pants_walk_turn.mp4` |
+| 무대 | [Fashion Show Runway (RenderHub, 무료)](https://www.renderhub.com/renderhub/fashion-show-runway) | `Assets/FashionRunway/` |
+| 음악, 효과음, 전광판 영상 | [Mixkit](https://mixkit.co/) (Mixkit License) | `Assets/Sounds/`, `Assets/Video/` |
+| 아바타 | CLO 기본 아바타 (Mia) | - |
+| 드레스 | CLO로 직접 제작 | - |
 
-원본 영상과 무대·음악 파일은 라이선스 때문에 올리지 않았습니다. Unity 프로젝트 전체는 용량 때문에 직접 만든 스크립트만 올렸습니다. 교수님 원본 코드는 zip으로 따로 올렸습니다.
+원본 영상과 무대·음악 파일은 다시 배포할 수 없어서 저장소에 넣지 않았습니다. 위 링크에서 받아 표의 위치에 넣으면 됩니다. Unity 프로젝트 전체는 용량 때문에 직접 만든 스크립트만 올렸습니다. 교수님 원본 코드는 zip으로 따로 올렸습니다.
