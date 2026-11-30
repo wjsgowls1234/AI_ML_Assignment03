@@ -1,0 +1,37 @@
+# ---- Unity: 자동 생성 폴더 (용량 큼, 올리지 않음) ----
+AI_ML_Unity_Final/UnityProject/[Ll]ibrary/
+AI_ML_Unity_Final/UnityProject/[Tt]emp/
+AI_ML_Unity_Final/UnityProject/[Oo]bj/
+AI_ML_Unity_Final/UnityProject/[Bb]uild/
+AI_ML_Unity_Final/UnityProject/[Ll]ogs/
+AI_ML_Unity_Final/UnityProject/[Uu]ser[Ss]ettings/
+AI_ML_Unity_Final/UnityProject/[Rr]ecordings/
+AI_ML_Unity_Final/UnityProject/.vs/
+*.csproj
+*.sln
+UpgradeLog*.htm
+
+# ---- 재배포할 수 없는 외부 에셋 (README의 출처 참고) ----
+AI_ML_Unity_Final/UnityProject/Assets/FashionRunway/
+AI_ML_Unity_Final/UnityProject/Assets/FashionRunway.meta
+AI_ML_Unity_Final/UnityProject/Assets/Sounds/
+AI_ML_Unity_Final/UnityProject/Assets/Sounds.meta
+AI_ML_Unity_Final/UnityProject/Assets/Video/
+AI_ML_Unity_Final/UnityProject/Assets/Video.meta
+fashion show runway.zip
+AI_ML_Unity_Final/UnityProject/Assets/Character/Mia/
+AI_ML_Unity_Final/UnityProject/Assets/Character/Mia.meta
+*.wav
+*.mp3
+
+# ---- Mixamo 캐릭터 (재배포 불가) ----
+AI_ML_Unity_Final/UnityProject/Assets/Ch20_*
+AI_ML_Unity_Final/UnityProject/Assets/Ch03_*
+
+# ---- 원본 영상 (YouTube, 저작권) ----
+AI_ML_Python_Final/final_project/data/raw_videos/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
