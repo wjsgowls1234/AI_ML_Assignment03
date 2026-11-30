@@ -5,12 +5,16 @@
 런웨이 워킹 튜토리얼 영상(t1_pants_walk_turn, 47.1초, 1,130프레임, 23.98fps)에서 MediaPipe로 3D 관절 좌표를 추출하고, 추출 과정에서 발생한 오류를 후처리로 보정함.
 발표 자료(PPT)에는 핵심 내용만 수록했으며, 본 문서에는 PPT에서 다루지 못한 처리 순서, 설정값, 평가 지표 산출 방법, 시행착오, Unity 사용법을 정리함.
 
-## ▶ 결과 영상 (Unity, CSV 2번 = 최종)
+## ▶ 결과 영상 (Unity, CSV 0~3)
 
-### 🎬 [옷 입은 버전 보기 (Google Drive)](https://drive.google.com/file/d/1I6vDqvbQD9rxrkYf3P9meE98phUulvA-/view?usp=sharing)
+| CSV | 단계 | 옷 안 입은 버전 | 옷 입은 버전 |
+|---|---|---|---|
+| 0 | 추출 원본 (p1_1) | - | [🎬 보기](https://drive.google.com/file/d/1VJfuoHvvcoOdXjpM9ZRa9ylUNcuwxS6H/view?usp=sharing) |
+| 1 | 루트 모션 추가 (p1_3) | - | [🎬 보기](https://drive.google.com/file/d/14K8CyIFpdZfNmdATsTgOHdS79wL5r-LH/view?usp=sharing) |
+| **2** | **최종 후처리 (p1_4)** | [**🎬 보기**](https://drive.google.com/file/d/19GCVm-OewR-Y2fK6hHXa2RUxb8dDtNdI/view?usp=sharing) | [**🎬 보기**](https://drive.google.com/file/d/1I6vDqvbQD9rxrkYf3P9meE98phUulvA-/view?usp=sharing) |
+| 3 | lite 비교용 (p1_4 `--lite`) | [🎬 보기](https://drive.google.com/file/d/1JZWiGY_r-1MMSGc5dolMqGF1TLWykGuY/view?usp=sharing) | [🎬 보기](https://drive.google.com/file/d/1Z8ZUU1YlURl2brgxI1QJe1hlHCKGgbEI/view?usp=sharing) |
 
-### 🎬 [옷 안 입은 버전 보기 (Google Drive)](https://drive.google.com/file/d/19GCVm-OewR-Y2fK6hHXa2RUxb8dDtNdI/view?usp=sharing)
-
+CSV 2번이 최종 결과임. 2·3번은 4분할 시점(정면·후면·측면·대각선), 0·1번은 단일 시점으로 녹화함. 영상은 용량 문제로 Google Drive에 업로드함.
 
 ---
 
