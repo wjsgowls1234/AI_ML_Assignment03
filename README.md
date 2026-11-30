@@ -11,7 +11,6 @@
 
 ### 🎬 [옷 안 입은 버전 보기 (Google Drive)](https://drive.google.com/file/d/19GCVm-OewR-Y2fK6hHXa2RUxb8dDtNdI/view?usp=sharing)
 
-영상은 용량 문제로 Google Drive에 업로드함. 옷 입은 버전은 24초 구간의 턴 보정 이전에 녹화한 영상임.
 
 ---
 
